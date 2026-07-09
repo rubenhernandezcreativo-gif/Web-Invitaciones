@@ -76,7 +76,7 @@ const invitationData = {
   sharedAlbumUrl: "https://photos.google.com/share/placeholder"
 };
 
-function setupMouseSparkles() {
+window.setupMouseSparkles = function() {
   let lastSparkleTime = 0;
   document.addEventListener("mousemove", (e) => {
     const now = Date.now();
@@ -155,7 +155,9 @@ function initEngine() {
   createMagicParticles();
 
   // 7. Setup Mouse Sparkles
-  setupMouseSparkles();
+  if (typeof window.setupMouseSparkles === "function") {
+    window.setupMouseSparkles();
+  }
 }
 
 function createMagicParticles() {
