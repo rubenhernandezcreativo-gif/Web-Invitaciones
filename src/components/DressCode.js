@@ -27,7 +27,9 @@ export default {
             
             <div class="split-photo" data-aos="fade-left">
               <div class="premium-photo-container tilted-right" style="height: 480px;">
-                <img src="/gallery/millan-772.jpg" alt="Dress Code Salome" />
+                <div class="premium-photo-container-inner-wrap">
+                  <img src="/gallery/millan-772.jpg" alt="Dress Code Salome" />
+                </div>
               </div>
             </div>
           </div>

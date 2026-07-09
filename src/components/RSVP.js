@@ -9,7 +9,9 @@ export default {
           <div class="split-layout">
             <div class="split-photo" data-aos="fade-right">
               <div class="premium-photo-container tilted-left" style="height: 500px;">
-                <img src="/gallery/millan-644.jpg" alt="Salome RSVP" />
+                <div class="premium-photo-container-inner-wrap">
+                  <img src="/gallery/millan-644.jpg" alt="Salome RSVP" />
+                </div>
               </div>
             </div>
             

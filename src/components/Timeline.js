@@ -19,8 +19,9 @@ export default {
           <span class="subtitle" style="display: block; text-align: center;">El Itinerario</span>
           <h2 class="title-gold" style="font-size: 3rem; text-align: center; margin-bottom: 20px;">Cronograma del Evento</h2>
           <div class="ornament"></div>
+          <div class="kingdom-flags-divider" data-aos="fade-up"></div>
           
-          <div class="timeline-container" style="position: relative; margin-top: 50px;">
+          <div class="timeline-container" style="position: relative; margin-top: 30px;">
             <!-- Center Line for Large Screens -->
             <div class="timeline-line" style="position: absolute; left: 45px; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,0.08); pointer-events: none; z-index: 1;"></div>
             

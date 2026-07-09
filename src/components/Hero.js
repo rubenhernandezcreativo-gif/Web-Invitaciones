@@ -20,7 +20,9 @@ export default {
             </div>
             <div class="split-photo hero-photo-card">
               <div class="premium-photo-container tilted-right" style="height: 500px;">
-                <img src="/gallery/millan-355.jpg" alt="Salome" />
+                <div class="premium-photo-container-inner-wrap">
+                  <img src="/gallery/millan-355.jpg" alt="Salome" />
+                </div>
               </div>
             </div>
           </div>

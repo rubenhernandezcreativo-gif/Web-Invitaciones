@@ -6,7 +6,9 @@ export default {
           <div class="split-layout">
             <div class="split-photo" data-aos="fade-right">
               <div class="premium-photo-container tilted-left" style="height: 480px;">
-                <img src="/gallery/millan-220.jpg" alt="Salome" />
+                <div class="premium-photo-container-inner-wrap">
+                  <img src="/gallery/millan-220.jpg" alt="Salome" />
+                </div>
               </div>
             </div>
             <div class="split-text text-center-mobile" data-aos="fade-left">
