@@ -14,6 +14,7 @@ export default {
 
     return `
       <section id="timeline" class="section timeline-section">
+        <div class="section-sun-bg"></div>
         <div class="section-container" style="max-width: 800px;">
           <span class="subtitle" style="display: block; text-align: center;">El Itinerario</span>
           <h2 class="title-gold" style="font-size: 3rem; text-align: center; margin-bottom: 20px;">Cronograma del Evento</h2>

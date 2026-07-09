@@ -7,6 +7,7 @@ export default {
   render(data) {
     return `
       <section id="countdown" class="section countdown-section">
+        <div class="section-sun-bg"></div>
         <div class="section-container text-center">
           <span class="subtitle" style="display: block; text-align: center;">Falta Muy Poco</span>
           <h2 class="title-gold" style="font-size: 3rem; text-align: center; margin-bottom: 20px;">Cuenta Regresiva</h2>

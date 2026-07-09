@@ -14,6 +14,7 @@
   --secondary-light: hsl(var(--secondary-hue), 90%, 75%);
   
   --accent: hsl(340, 75%, 65%);
+  --gold-glow: rgba(251, 191, 36, 0.35);
   
   /* Backgrounds */
   --bg-dark: hsl(var(--primary-hue), 40%, 8%);
@@ -24,7 +25,7 @@
   --glass-bg: rgba(24, 8, 36, 0.45);
   --glass-bg-hover: rgba(24, 8, 36, 0.65);
   --glass-border: rgba(251, 191, 36, 0.15);
-  --glass-shadow: 0 8px 32px 0 rgba(10, 2, 20, 0.45);
+  --glass-shadow: 0 12px 40px 0 rgba(10, 2, 20, 0.55);
   
   /* Typography */
   --font-serif: 'Playfair Display', Georgia, serif;
@@ -65,18 +66,44 @@ body {
   position: relative;
 }
 
+/* Twinkling Star Background Particle */
+.star-particle {
+  position: fixed;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.2);
+    box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.7);
+  }
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+}
+
 /* Floating Lanterns (Rapunzel Motif) */
 .lantern {
   position: fixed;
-  width: 16px;
-  height: 22px;
+  width: 18px;
+  height: 25px;
   background: linear-gradient(to bottom, #fef08a 0%, #f59e0b 80%, #b45309 100%);
   border-radius: 5px 5px 3px 3px;
-  box-shadow: 0 0 15px 5px rgba(245, 158, 11, 0.85), 0 0 30px 10px rgba(251, 191, 36, 0.4);
+  box-shadow: 0 0 20px 6px rgba(245, 158, 11, 0.85), 0 0 35px 12px rgba(251, 191, 36, 0.4);
   pointer-events: none;
   z-index: 0;
   opacity: 0;
-  animation: floatUp 16s linear infinite, sway 4s ease-in-out infinite alternate;
+  animation: floatUp 18s linear infinite, sway 4s ease-in-out infinite alternate;
 }
 
 .lantern::after {
@@ -84,10 +111,24 @@ body {
   position: absolute;
   bottom: -3px;
   left: 3px;
-  width: 10px;
+  width: 12px;
   height: 3px;
   background: #78350f;
   border-radius: 1px;
+}
+
+/* Draw a glowing gold crown sun inside the lantern */
+.lantern::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 5px;
+  width: 8px;
+  height: 8px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" fill="%2378350f"><circle cx="5" cy="5" r="2"/><path d="M5 1 L5 2 M5 8 L5 9 M1 5 L2 5 M8 5 L9 5"/></svg>');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.7;
 }
 
 @keyframes floatUp {
@@ -96,23 +137,23 @@ body {
     opacity: 0;
   }
   15% {
-    opacity: 0.85;
+    opacity: 0.9;
   }
   85% {
-    opacity: 0.85;
+    opacity: 0.9;
   }
   100% {
-    transform: translateY(-15vh) scale(1.3);
+    transform: translateY(-15vh) scale(1.4);
     opacity: 0;
   }
 }
 
 @keyframes sway {
   0% {
-    margin-left: -20px;
+    margin-left: -25px;
   }
   100% {
-    margin-left: 20px;
+    margin-left: 25px;
   }
 }
 
@@ -194,12 +235,12 @@ h1, h2, h3, h4 {
   margin-bottom: 15px;
 }
 
-/* Decorative Ornaments (Rapunzel Sun Theme) */
+/* Decorative Ornaments (Rapunzel Sun Theme - Symmetrical & Premium) */
 .ornament {
-  width: 150px;
-  height: 30px;
+  width: 140px;
+  height: 40px;
   margin: 15px auto 30px;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20" fill="none" stroke="%23fbbf24" stroke-width="1.5"><path d="M10 10 C 25 -5, 25 25, 50 10 C 75 -5, 75 25, 90 10" /><circle cx="50" cy="10" r="3" fill="%23fbbf24" /><path d="M50 3 L50 1 M50 17 L50 19 M43 10 L41 10 M57 10 L59 10" /></svg>');
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40" fill="none"><path d="M5 20 C25 20, 30 10, 43 18 M95 20 C75 20, 70 10, 57 18" stroke="%23fbbf24" stroke-width="1.5" stroke-linecap="round"/><circle cx="50" cy="20" r="7" fill="%23fbbf24"/><path d="M50 7 L50 2 M50 33 L50 38 M37 20 L32 20 M63 20 L68 20 M41 11 L37 7 M59 29 L63 33 M41 29 L37 33 M59 11 L63 7" stroke="%23fbbf24" stroke-width="1.5" stroke-linecap="round"/></svg>');
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -250,30 +291,46 @@ h1, h2, h3, h4 {
   background: var(--glass-bg-hover);
 }
 
-/* Magical Photo Frames (Playing with photos) */
+/* Magical Braided/Floral Photo Frames (Rapunzel Theme) */
 .premium-photo-container {
   position: relative;
-  padding: 10px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(251, 191, 36, 0.2);
+  padding: 12px;
+  background: rgba(24, 8, 36, 0.4);
+  border: 1px solid rgba(251, 191, 36, 0.25);
   border-radius: var(--radius-md);
-  box-shadow: var(--glass-shadow);
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  box-shadow: 0 10px 30px rgba(10, 2, 20, 0.6), 0 0 15px rgba(251, 191, 36, 0.1);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
 }
 
+/* Golden braided inner lining */
 .premium-photo-container::before {
   content: '';
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(251, 191, 36, 0.4);
-  margin: 5px;
+  border: 2px dashed rgba(251, 191, 36, 0.4);
+  margin: 6px;
   pointer-events: none;
-  border-radius: calc(var(--radius-md) - 5px);
+  border-radius: calc(var(--radius-md) - 6px);
+}
+
+/* Floral corner decorations using SVG vector elements */
+.premium-photo-container::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 40px;
+  height: 40px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M12 2 C10 8 2 10 2 12 C2 14 10 16 12 22 C14 16 22 14 22 12 C22 10 14 8 12 2 Z" fill="%23fbbf24"/><circle cx="12" cy="12" r="3" fill="%23ffffff"/></svg>');
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.6));
+  z-index: 5;
 }
 
 .premium-photo-container:hover {
-  transform: translateY(-5px) rotate(1deg);
-  box-shadow: 0 15px 35px rgba(251, 191, 36, 0.25);
+  transform: translateY(-8px) rotate(1deg);
+  box-shadow: 0 20px 45px rgba(251, 191, 36, 0.3), 0 0 25px rgba(251, 191, 36, 0.2);
   border-color: var(--secondary);
 }
 
@@ -281,8 +338,24 @@ h1, h2, h3, h4 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: calc(var(--radius-md) - 8px);
+  border-radius: calc(var(--radius-md) - 10px);
   display: block;
+}
+
+/* Custom background watermarks for sections (Rapunzel Sun Crest) */
+.section-sun-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="16" fill="%23fbbf24" opacity="0.03"/><path d="M50 18 L50 2 M50 82 L50 98 M18 50 L2 50 M82 50 L98 50 M27 27 L15 15 M73 73 L85 85 M27 73 L15 85 M73 27 L85 15 M50 30 C45 38 38 45 30 50 C38 55 45 62 50 70 C55 62 62 55 70 50 C62 45 55 38 50 30 Z" fill="%23fbbf24" opacity="0.03"/></svg>');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* Tilted Photo Layout */
@@ -297,23 +370,23 @@ h1, h2, h3, h4 {
 /* Split Columns Layout */
 .split-layout {
   display: flex;
-  gap: 50px;
+  gap: 60px;
   align-items: center;
 }
 
 .split-text {
-  flex: 1.2;
+  flex: 1.25;
 }
 
 .split-photo {
-  flex: 0.8;
+  flex: 0.75;
   max-width: 420px;
 }
 
 @media (max-width: 900px) {
   .split-layout {
     flex-direction: column;
-    gap: 40px;
+    gap: 45px;
   }
   
   .split-photo {
@@ -344,7 +417,7 @@ h1, h2, h3, h4 {
   border-radius: 50%;
   filter: blur(100px);
   z-index: 1;
-  opacity: 0.18;
+  opacity: 0.2;
   pointer-events: none;
 }
 

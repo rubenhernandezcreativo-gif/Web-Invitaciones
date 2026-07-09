@@ -127,25 +127,44 @@ function initEngine() {
   // 5. Setup Audio Player Widget
   setupAudioPlayer();
 
-  // 6. Generate Floating Lanterns (Rapunzel Theme)
-  createLanterns();
+  // 6. Generate Magic Particles (Rapunzel Theme)
+  createMagicParticles();
 }
 
-function createLanterns() {
+function createMagicParticles() {
   const container = document.body;
+  
+  // 1. Spawn Lanterns
   const numberOfLanterns = 18;
   for (let i = 0; i < numberOfLanterns; i++) {
     const lantern = document.createElement("div");
     lantern.className = "lantern";
     lantern.style.left = `${Math.random() * 95}%`;
-    lantern.style.top = `${Math.random() * 100}vh`; // staggered starting heights
+    lantern.style.top = `${Math.random() * 100}vh`;
     const duration = 15 + Math.random() * 12;
-    const delay = Math.random() * -27; // start immediately
+    const delay = Math.random() * -27; // start immediately at staggered heights
     lantern.style.animationDuration = `${duration}s, 4s`;
     lantern.style.animationDelay = `${delay}s, ${Math.random() * 4}s`;
     const scale = 0.6 + Math.random() * 0.7;
     lantern.style.transform = `scale(${scale})`;
     container.appendChild(lantern);
+  }
+
+  // 2. Spawn Twinkling Stars
+  const numberOfStars = 35;
+  for (let i = 0; i < numberOfStars; i++) {
+    const star = document.createElement("div");
+    star.className = "star-particle";
+    star.style.left = `${Math.random() * 100}%`;
+    star.style.top = `${Math.random() * 100}vh`;
+    const size = 1 + Math.random() * 3; // 1px to 4px
+    star.style.width = `${size}px`;
+    star.style.height = `${size}px`;
+    const delay = Math.random() * -5;
+    const duration = 2 + Math.random() * 3;
+    star.style.animationDelay = `${delay}s`;
+    star.style.animationDuration = `${duration}s`;
+    container.appendChild(star);
   }
 }
 

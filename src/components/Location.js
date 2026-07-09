@@ -2,6 +2,7 @@ export default {
   render(data) {
     return `
       <section id="location" class="section location-section">
+        <div class="section-sun-bg"></div>
         <div class="section-container text-center" style="max-width: 800px;">
           <span class="subtitle" style="display: block; text-align: center;">Ubicación</span>
           <h2 class="title-gold" style="font-size: 3rem; text-align: center; margin-bottom: 20px;">Dónde y Cuándo</h2>
