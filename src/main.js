@@ -76,6 +76,30 @@ const invitationData = {
   sharedAlbumUrl: "https://photos.google.com/share/placeholder"
 };
 
+function setupMouseSparkles() {
+  let lastSparkleTime = 0;
+  document.addEventListener("mousemove", (e) => {
+    const now = Date.now();
+    if (now - lastSparkleTime < 45) return; // throttle
+    lastSparkleTime = now;
+
+    const sparkle = document.createElement("div");
+    sparkle.className = "mouse-sparkle";
+    sparkle.style.left = `${e.pageX}px`;
+    sparkle.style.top = `${e.pageY}px`;
+
+    const size = 12 + Math.random() * 10;
+    sparkle.style.width = `${size}px`;
+    sparkle.style.height = `${size}px`;
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => {
+      sparkle.remove();
+    }, 800);
+  });
+}
+
 // Component Rendering Engine
 function initEngine() {
   const appContainer = document.getElementById("app");
@@ -190,30 +214,6 @@ function setupAudioPlayer() {
       musicBtn.classList.remove("music-pulse");
       musicBtn.querySelector("span").textContent = "▶";
     }
-  });
-}
-
-function setupMouseSparkles() {
-  let lastSparkleTime = 0;
-  document.addEventListener("mousemove", (e) => {
-    const now = Date.now();
-    if (now - lastSparkleTime < 45) return; // throttle
-    lastSparkleTime = now;
-
-    const sparkle = document.createElement("div");
-    sparkle.className = "mouse-sparkle";
-    sparkle.style.left = `${e.pageX}px`;
-    sparkle.style.top = `${e.pageY}px`;
-
-    const size = 12 + Math.random() * 10;
-    sparkle.style.width = `${size}px`;
-    sparkle.style.height = `${size}px`;
-
-    document.body.appendChild(sparkle);
-
-    setTimeout(() => {
-      sparkle.remove();
-    }, 800);
   });
 }
 
