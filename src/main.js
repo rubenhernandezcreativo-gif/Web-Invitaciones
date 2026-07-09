@@ -11,6 +11,7 @@ import Timeline from './components/Timeline.js';
 import DressCode from './components/DressCode.js';
 import Location from './components/Location.js';
 import RSVP from './components/RSVP.js';
+import SharePhotos from './components/SharePhotos.js';
 import Footer from './components/Footer.js';
 
 // Configuration config list
@@ -22,6 +23,7 @@ const componentMap = {
   countdown: Countdown,
   story: Story,
   gallery: Gallery,
+  sharephotos: SharePhotos,
   timeline: Timeline,
   dresscode: DressCode,
   location: Location,
@@ -70,7 +72,8 @@ const invitationData = {
     address: "Callejón La Marina 19-110, Rozo, Palmira, Valle del Cauca, Colombia",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sarangel+Resort+%26+Events+Rozo+Palmira+Colombia"
   },
-  rsvpDeadline: "2026-08-15T23:59:59-05:00"
+  rsvpDeadline: "2026-08-15T23:59:59-05:00",
+  sharedAlbumUrl: "https://photos.google.com/share/placeholder"
 };
 
 // Component Rendering Engine
