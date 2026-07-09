@@ -1,0 +1,13 @@
+{
+  "sections": [
+    "hero",
+    "countdown",
+    "story",
+    "gallery",
+    "timeline",
+    "dresscode",
+    "location",
+    "rsvp",
+    "footer"
+  ]
+}

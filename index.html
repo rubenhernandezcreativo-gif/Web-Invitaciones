@@ -1,13 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>web-invitaciones</title>
+    <meta name="description" content="Salome - Mis XV Años. Acompáñanos a celebrar este gran momento mágico. Invitación digital interactiva." />
+    
+    <!-- SEO Optimization -->
+    <title>Salome - Mis XV Años | Invitación Digital Premium</title>
+    
+    <!-- Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
   <body>
+    <!-- Splash Screen Loader -->
+    <div id="splash-screen">
+      <div class="splash-logo floating-magic">Salome</div>
+      <div class="splash-spinner"></div>
+    </div>
+
+    <!-- Background Decoration Glows -->
+    <div class="glow-orb orb-primary"></div>
+    <div class="glow-orb orb-secondary"></div>
+
+    <!-- Main Container where Sections are Rendered -->
     <div id="app"></div>
+
+    <!-- Background Music Player Widget -->
+    <div class="music-player">
+      <button id="music-control" class="music-btn" aria-label="Reproducir música" title="Música de fondo">
+        <span>▶</span>
+      </button>
+      <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+        Tu navegador no soporta el elemento de audio.
+      </audio>
+    </div>
+
+    <!-- Main Application Entrypoint -->
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
