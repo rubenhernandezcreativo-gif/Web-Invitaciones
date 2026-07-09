@@ -40,10 +40,20 @@ const invitationData = {
   date: "2026-08-29T19:00:00-05:00", // Event Date & Time (Colombia)
   story: "Hay momentos en la vida que son mágicos, y compartirlos con quienes más queremos los hace inolvidables. Te espero para celebrar mis 15 años y comenzar un nuevo capítulo de mis sueños.",
   gallery: [
-    "https://images.unsplash.com/photo-1549417229-aa67d3263c09?q=80&w=800&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1520854221256-174b1ec358ef?q=80&w=800&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800&auto=format&fit=crop"
+    "/gallery/millan-104.jpg",
+    "/gallery/millan-158.jpg",
+    "/gallery/millan-216.jpg",
+    "/gallery/millan-218.jpg",
+    "/gallery/millan-220.jpg",
+    "/gallery/millan-221.jpg",
+    "/gallery/millan-258.jpg",
+    "/gallery/millan-355.jpg",
+    "/gallery/millan-360.jpg",
+    "/gallery/millan-621.jpg",
+    "/gallery/millan-644.jpg",
+    "/gallery/millan-651.jpg",
+    "/gallery/millan-772.jpg",
+    "/gallery/millan-830.jpg"
   ],
   timeline: [
     { time: "07:00 PM", title: "Recepción de Invitados", desc: "Coctel de bienvenida, alfombra rosa y sesión de fotografías iniciales." },
