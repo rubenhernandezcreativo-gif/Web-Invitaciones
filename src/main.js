@@ -123,6 +123,27 @@ function initEngine() {
 
   // 5. Setup Audio Player Widget
   setupAudioPlayer();
+
+  // 6. Generate Floating Lanterns (Rapunzel Theme)
+  createLanterns();
+}
+
+function createLanterns() {
+  const container = document.body;
+  const numberOfLanterns = 18;
+  for (let i = 0; i < numberOfLanterns; i++) {
+    const lantern = document.createElement("div");
+    lantern.className = "lantern";
+    lantern.style.left = `${Math.random() * 95}%`;
+    lantern.style.top = `${Math.random() * 100}vh`; // staggered starting heights
+    const duration = 15 + Math.random() * 12;
+    const delay = Math.random() * -27; // start immediately
+    lantern.style.animationDuration = `${duration}s, 4s`;
+    lantern.style.animationDelay = `${delay}s, ${Math.random() * 4}s`;
+    const scale = 0.6 + Math.random() * 0.7;
+    lantern.style.transform = `scale(${scale})`;
+    container.appendChild(lantern);
+  }
 }
 
 function setupAudioPlayer() {
